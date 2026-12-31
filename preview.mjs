@@ -15,5 +15,5 @@ createServer(async (req, res) => {
     if (!file.startsWith(root + sep)) throw 0;
     const data = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(data);
-  } catch { res.writeHead(404, { 'content-type': types['.html'] }).end(await readFile(join(root, 'index.html')).catch(() => 'Not found')); }
+  } catch { res.writeHead(404, { 'content-type': types['.html'] }).end(await readFile(join(root, '404.html')).catch(() => 'Not found')); }
 }).listen(4184, '127.0.0.1', () => console.log('Humanity Accord story preview on http://localhost:4184'));
