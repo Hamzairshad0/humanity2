@@ -17,8 +17,8 @@ export const org = {
 // Temporary Unsplash photos: [id, what it shows]. To use a real one, put it in site/img/ and write its path instead of the id, e.g. '/img/school.jpg'
 export const photo = {
   // the five scenes on the home page
-  handsUp: ['1627423896085-e3e694d88e40', 'A full classroom of pupils with their hands raised'], loaf: ['1652284301758-8e1aecdd45fd', 'Two hands holding a freshly baked loaf'], passBread: ['1655312192654-8947dd129b8a', 'People passing bread to each other across a table'],
-  grip: ['1768657889783-842520da1619', 'A small child’s hand holding on to an adult’s hand'], nurse: ['1761234852163-23f2ededd04e', 'A nurse sitting with a young girl'], ground: ['1527640261556-520575081576', 'Dry, cracked ground'], harvest: ['1622182474215-e74d12074fcc', 'A smiling woman standing in a field'], flame: ['1662833231337-f7c0659d0ef8', 'A boy’s face lit by a small flame'],
+  handsUp: ['1627423896085-e3e694d88e40', 'A full classroom of pupils with their hands raised'], passBread: ['1655312192654-8947dd129b8a', 'People passing bread to each other across a table'],
+  grip: ['1768657889783-842520da1619', 'A small child’s hand holding on to an adult’s hand'], nurse: ['1761234852163-23f2ededd04e', 'A nurse sitting with a young girl'], harvest: ['1622182474215-e74d12074fcc', 'A smiling woman standing in a field'], 
   // hands
   wrists: ['1655720359248-eeace8c709c5', 'Four people holding each other’s wrists in a square'], together: ['1630068846062-3ffe78aa5049', 'Many people’s hands meeting in the middle'], tap: ['1789587869301-5f25800fd661', 'Hands reaching for water at a tap'], planting: ['1651838677683-f642527059c6', 'Two hands planting a young tree in dry soil'], drawing: ['1740986188924-848b381977e6', 'A child’s hands drawing a picture'], palm: ['1780461159717-04ebb5eb3293', 'A nurse holding a patient’s open hand'], washing: ['1593621409202-eef49a36f174', 'A person washing their hands at an outdoor tap'],
   sewing: ['1612353312154-a7aae0a0a998', 'A woman working at a sewing machine'], signing: ['1603796846097-bee99e4a601f', 'Two people signing papers at a table'], pen: ['1649954049118-1c213fcdeadc', 'A hand writing on an envelope with a fountain pen'], match: ['1655754300005-1a54325e133d', 'A hand holding a lit match in the dark'], feeding: ['1694286068362-5dcea7ed282a', 'A man feeding a small child'],
@@ -38,23 +38,24 @@ export const photo = {
 
 // The home page story. Each scene starts with a problem and changes when the visitor puts a hand to it (site/story.js draws them)
 // number: a sourced world figure, never Humanity Accord's own results
+// The home page story. Each scene tells its lines first, then the visitor does one thing with a hand
 export const scenes = [
-  { id: 'school', scene: 'rope', program: 'education', give: 'Give to education', ask: 'Poverty ties&nbsp;hands.', act: 'Cut the rope', note: 'Drag across it, or keep scrolling.',
-    then: 'Free hands go&nbsp;up.', text: 'Fees, books, distance and hunger keep children out of school. We want to clear the way back in, starting with what families and teachers tell us.',
-    number: ['273 million', 'children and young people are out of school', 'United Nations, 2026', 'https://unstats.un.org/sdgs/report/2026/goal-04/'] },
-  { id: 'food', scene: 'bread', program: 'nutrition', give: 'Give to food', ask: 'Hunger leaves them&nbsp;empty.', act: 'Break the bread', note: 'Pull it apart.',
-    then: 'One loaf, many&nbsp;hands.', text: 'Some families need groceries this week. Others need the means to put food on the table all year. We plan for both.',
-    number: ['645 million', 'people went hungry in 2025, by UN estimate', 'FAO and UN partners, 2026', 'https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en'] },
-  { id: 'health', scene: 'hold', program: 'healthcare', give: 'Give to health care', ask: 'Illness loosens their&nbsp;grip.', act: 'Hold on', note: 'Press anywhere and don’t let go.',
-    then: 'Good care doesn’t let&nbsp;go.', text: 'Check-ups, care for mothers and babies, and clear health information, with local clinics that are still there after we leave.',
-    number: ['4.6 billion', 'people can’t get the essential health services they need', 'WHO and World Bank, 2025', 'https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds'] },
-  { id: 'livelihood', scene: 'water', program: 'poverty-relief', give: 'Give to families', ask: 'Dry ground gives&nbsp;nothing.', act: 'Bring water', note: 'Move across the ground.',
-    then: 'Water first. Then a&nbsp;harvest.', text: 'Help with urgent needs comes first. Then the tools, training and small starts a family needs to earn a living.',
-    number: ['811 million', 'people live on less than $3 a day, by World Bank estimate', 'World Bank, 2026', 'https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track'] },
-  { id: 'relief', scene: 'light', program: 'humanitarian-relief', give: 'Give to relief', ask: 'Disaster leaves them in the&nbsp;dark.', act: 'Light the way', note: 'Somebody is in here. Move the match.',
-    then: 'Nobody should wait in the&nbsp;dark.', text: 'After a flood, an earthquake or a war, people need food, water and shelter within days. Then they need help to rebuild.',
-    number: ['234 million', 'people need emergency aid', 'UN figures for 2027, via the IRC', 'https://www.rescue.org/press-release/new-un-figures-show-234-million-need-humanitarian-aid-irc-warns-must-not-become-new'] },
+  { id: 'school', scene: 'rope', program: 'education', give: 'Give to education', ask: 'Poverty ties&nbsp;hands.', act: 'Cut the rope', note: 'Or swipe across it.',
+    lines: ['It starts with a school fee nobody can pay.', 'Then there’s no uniform, so no way past the gate.', 'Then there’s water to carry, every morning.', 'One day the teacher calls a name, and nobody answers.'],
+    after: 'The rope comes off.<br>The marks stay.', then: 'Free hands go&nbsp;up.', text: 'Every year out of school is harder to win back. We want to clear the way in early, with fees, books and a place in class, starting with what families and teachers tell us.' },
+  { id: 'health', scene: 'hold', program: 'healthcare', give: 'Give to health care', ask: 'Don’t let&nbsp;go.', act: 'Hold this hand', note: 'Press and keep holding.',
+    lines: ['It began as a fever.', 'The clinic is a day’s walk away.', 'By night, the small fingers stop holding back.'],
+    held: ['Stay.', 'Keep holding.', 'The fingers are closing again.'], slip: 'It’s slipping. Hold on.', then: 'Good care doesn’t let&nbsp;go.', text: 'Check-ups, care for mothers and babies, and clear health information, with local clinics that are still there after we leave.' },
 ];
+
+// World figures, shown with each program. They are never Humanity Accord's own results
+export const figures = {
+  'education': ['273 million', 'children and young people are out of school', 'United Nations, 2026', 'https://unstats.un.org/sdgs/report/2026/goal-04/'],
+  'nutrition': ['645 million', 'people went hungry in 2025, by UN estimate', 'FAO and UN partners, 2026', 'https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en'],
+  'healthcare': ['4.6 billion', 'people can’t get the essential health services they need', 'WHO and World Bank, 2025', 'https://www.who.int/news/item/06-12-2025-most-countries-make-progress-towards-universal-health-coverage-but-major-challenges-remain-who-world-bank-report-finds'],
+  'poverty-relief': ['811 million', 'people live on less than $3 a day, by World Bank estimate', 'World Bank, 2026', 'https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track'],
+  'humanitarian-relief': ['234 million', 'people need emergency aid', 'UN figures for 2027, via the IRC', 'https://www.rescue.org/press-release/new-un-figures-show-234-million-need-humanitarian-aid-irc-warns-must-not-become-new'],
+};
 
 // hero: top of the program's page. face: home page and Programs page. gift: beside the donation form. pos: which part of a photo to keep in view
 export const programs = [

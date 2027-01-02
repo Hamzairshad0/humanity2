@@ -1,4 +1,4 @@
-// Everything except the five scenes (those are in story.js): menu, header, forms, tabs, photo panels and the chalk marks
+// Everything except the two scenes (those are in story.js): menu, header, forms, tabs, photo panels and the chalk marks
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, query = new URLSearchParams(location.search);

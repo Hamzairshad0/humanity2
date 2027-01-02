@@ -1,21 +1,20 @@
 # Humanity Accord: the story site
 
-A charity website about hands. The home page opens on two tied hands, and the visitor uses their own to change five scenes:
+A charity website about hands. The home page is a short story in two scenes. Each one is told line by line, and then the visitor does one thing:
 
-1. Education: cut the rope
-2. Food: break the bread
-3. Health care: press, and don't let go
-4. Earning a living: bring water to dry ground
-5. Disaster relief: carry a match through the dark
+1. Education: a rope goes round two wrists, one turn for each thing that keeps a child out of school. Cut it. The marks stay
+2. Health care: a child's hand loses its colour and its pulse. Press and hold, and it comes back. Let go too early and it slips
 
-The rope, bread, water and flame are made from real photos. Nobody has to do anything: each scene also plays from its button, or by itself when the visitor keeps scrolling. It works with a mouse, a finger or a keyboard, and there is a still version for people who turn animations off.
+Then "Yours are free". Nobody has to do anything: each scene also plays from its button, or by itself when the visitor keeps scrolling. "Skip the story" jumps past both, going back up never restarts a finished scene, and "Watch again" does. It works with a mouse, a finger or a keyboard, and there is a still version for people who turn animations off.
+
+The pain is in the hands and the words, not in photos of suffering people, because the client's brief asks for dignified pictures. The story lines are general, not a real person's story.
 
 The other pages: about, programs (and one page for each of the five), initiatives, get involved, donate, stories (and one page for each kind), transparency, contact, three policies and a "page not found" page.
 
 ## Files
 - `content.mjs`: all the text and photos. Start here for any wording change
 - `build.mjs`: the page templates. `npm run build` writes the pages into `site/`
-- `site/style.css`: the look. `site/story.js`: the five scenes. `site/app.js`: menu, forms, giving and the chalk marks
+- `site/style.css`: the look. `site/story.js`: the two scenes. `site/img`: the hands and the rope, already cut out so the page opens quickly. `site/app.js`: menu, forms, giving and the chalk marks
 - Preview: `npm run preview`, then open http://localhost:4184
 
 Nothing to install: it needs only Node. `vercel.json` tells Vercel to build it and publish the `site` folder.

@@ -1,8 +1,8 @@
 // Page templates. All text and photos are in content.mjs.  Run: npm run build
-// The pages are written into ./site, next to style.css, story.js (the five scenes) and app.js (everything else)
+// The pages are written into ./site, next to style.css, story.js (the two scenes) and app.js (everything else)
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { site, preview, org, photo, scenes, programs, campaign, initiativeShows, projectSteps, updates, storyRules, values, promises, board, registration, documents, giving, faq, otherWays, ways, afterYouWrite, policies } from './content.mjs';
+import { site, preview, org, photo, scenes, figures, programs, campaign, initiativeShows, projectSteps, updates, storyRules, values, promises, board, registration, documents, giving, faq, otherWays, ways, afterYouWrite, policies } from './content.mjs';
 
 if (!preview && /example/i.test(org.email + org.address)) throw Error('Replace the placeholder email and address in content.mjs before launch');
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -10,16 +10,16 @@ const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 /* ---------- small pieces ---------- */
 const U = (id, w, more = '') => (id.startsWith('/') ? id : `https://images.unsplash.com/photo-${id}?w=${w}&q=74&auto=format${more}`);
 const pic = (key) => { if (!photo[key]) throw Error(`Unknown photo: ${key}`); return photo[key]; };
-const img = (key, { sizes = '100vw', lazy = true, cls = '', cors = false, alt = pic(key)[1], pos = '' } = {}) => {
-  const [id] = pic(key), set = id.startsWith('/') ? '' : ` srcset="${[600, 1000, 1400, 2000].map((w) => `${U(id, w)} ${w}w`).join(', ')}" sizes="${sizes}"`;
-  return `<img${cls ? ` class="${cls}"` : ''}${cors ? ' crossorigin' : ''} src="${U(id, 1400)}"${set} alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"${pos ? ` style="--pos:${pos}"` : ''}>`;
+const img = (key, { sizes = '100vw', lazy = true, cls = '', alt = pic(key)[1], pos = '' } = {}) => {
+  const [id] = pic(key), set = id.startsWith('/') ? '' : ` srcset="${[480, 800, 1100, 1500, 2000].map((w) => `${U(id, w)} ${w}w`).join(', ')}" sizes="${sizes}"`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${U(id, 1400)}"${set} alt="${alt}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"${pos ? ` style="--pos:${pos}"` : ''}>`;
 };
 const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const down = icon('M12 5v14M6 13l6 6 6-6'), right = icon('M5 12h14M13 6l6 6-6 6'), left = icon('M19 12H5M11 6l-6 6 6 6'), chevron = icon('M6 9.500l6 6 6-6');
 const btn = (href, label, kind = '') => `<a class="btn${kind ? ` ${kind}` : ''}" href="${href}">${label}</a>`;
 const more = (href, label) => `<a class="more" href="${href}">${label}${right}</a>`;
 const list = (items) => `<ul class="ticks">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
-const program = (id) => programs.find((p) => p.id === id), stat = (p) => scenes.find((s) => s.program === p.id).number;
+const program = (id) => programs.find((p) => p.id === id), stat = (p) => figures[p.id];
 const number = ([n, what, source, link]) => `<p class="num"><b>${n}</b>${what} <a href="${link}">${source}</a></p>`;
 
 /* ---------- forms. None is connected yet, and each one says so when it is sent (site/app.js) ---------- */
@@ -65,16 +65,14 @@ const boardRows = `<dl class="roles">${board.map(([role, does, name, bio, face])
 /* ---------- home ---------- */
 const layers = {
   rope: `<div class="back">${img('handsUp', { lazy: false })}</div><div class="shade"></div>`,
-  bread: `<div class="back">${img('loaf')}</div><div class="front">${img('passBread')}</div>`,
-  hold: `<div class="back grey">${img('grip')}</div><div class="back color" aria-hidden="true">${img('grip', { alt: '' })}</div><div class="front"><img class="far" src="${U(pic('nurse')[0], 400, '&blur=60')}" alt="" loading="lazy" decoding="async">${img('nurse', { sizes: '(max-width:900px) 100vw, 60vw', cls: 'near' })}</div>`,
-  water: `<div class="back">${img('ground', { cors: true })}</div><div class="front">${img('harvest', { cors: true })}</div>`,
-  light: `<div class="back">${img('flame')}</div>`,
+  hold: `<div class="back">${img('grip')}</div><div class="front"><img class="far" src="${U(pic('nurse')[0], 400, '&blur=60')}" alt="" loading="lazy" decoding="async">${img('nurse', { sizes: '(max-width:900px) 100vw, 60vw', cls: 'near' })}</div>`,
 };
 const scene = (s, i) => { const h = i ? 'h2' : 'h1', next = scenes[i + 1]; return `<section class="scene" id="${s.id}" data-scene="${s.scene}" aria-label="${program(s.program).name}"><div class="stage">
 ${layers[s.scene]}<canvas aria-hidden="true"></canvas><div class="veil"></div>
-<div class="ask"><${h}>${s.ask}</${h}><div class="row"><button class="btn do" type="button">${s.act}</button><p class="note">${s.note}</p></div></div>
-<div class="then"><div><h2 tabindex="-1">${s.then}</h2><p>${s.text}</p><div class="acts">${btn(`/donate?fund=${s.program}`, s.give)}<a class="btn ghost" href="/programs/${s.program}" aria-label="Read more about ${program(s.program).name}">Read more</a><a class="btn ghost on" href="#${next?.id ?? 'free'}" aria-label="Next: ${next ? program(next.program).name : 'your hands'}">${down}</a></div></div>
-${number(s.number)}</div></div></section>`; };
+<div class="ask"><${h}>${s.ask}</${h}><div class="tale">${s.lines.map((t) => `<p>${t}</p>`).join('')}${s.held ? `<p class="now" aria-live="polite" data-held="${s.held.join('|')}" data-slip="${s.slip}"></p>` : ''}</div><div class="row"><button class="btn do" type="button">${s.act}</button><p class="note">${s.note}</p></div></div>
+${s.after ? `<p class="after">${s.after}</p>` : ''}<a class="pass" href="#free">Skip the story</a>
+<div class="then"><div><h2 tabindex="-1">${s.then}</h2><p>${s.text}</p><div class="acts">${btn(`/donate?fund=${s.program}`, s.give)}<a class="btn ghost" href="#${next?.id ?? 'free'}">Keep going${down}</a><button class="again" type="button">Watch again</button></div></div>
+${number(stat(program(s.program)))}</div></div></section>`; };
 
 const home = `${scenes.map(scene).join('\n')}
 <section class="free" id="free" data-over>${img('wrists')}<div><h2>Yours are&nbsp;free.</h2><p>Use them for someone whose hands are&nbsp;tied.</p><div class="acts">${btn('/donate', 'Give')}${btn('/get-involved', 'Volunteer', 'ghost')}</div></div></section>
@@ -164,8 +162,8 @@ const footer = `<footer><div class="wrap ftop"><div><a class="logo" href="/">${l
 <p class="copy">© ${new Date().getFullYear()} ${org.name}</p></footer>`;
 const tab = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#0a2e27"/><text x="20" y="27" font-family="Arial,sans-serif" font-weight="900" font-size="18" text-anchor="middle" fill="#f5ad1f">HA</text></svg>')}`;
 const orgLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NGO', name: org.name, slogan: org.tagline, url: site, description: org.mission });
-// the first scene needs its two photos at once
-const early = [['max-width:900px', 1000], ['min-width:901px', 1500]].map(([m, w]) => `<link rel="preload" as="image" crossorigin media="(${m})" href="https://images.unsplash.com/photo-1556848525-a8bb4217a49a?w=${w}&amp;q=80&amp;auto=format">`).join('') + '<link rel="preload" as="image" crossorigin href="https://images.unsplash.com/photo-1579692583151-7d8ea6fb212c?rect=500,0,900,3024&amp;h=640&amp;q=80&amp;auto=format">';
+// the first scene needs its cut-outs at once
+const early = [['max-width:900px', 1000], ['min-width:901px', 1500]].map(([m, w]) => `<link rel="preload" as="fetch" crossorigin media="(${m})" href="/img/hands-${w}.webp">`).join('') + '<link rel="preload" as="fetch" crossorigin href="/img/rope.webp">';
 
 for (const d of ['programs', 'stories']) mkdirSync(at(`./site/${d}`), { recursive: true });
 for (const [slug, p] of Object.entries(pages)) {
